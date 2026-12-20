@@ -27,6 +27,6 @@ python3 -m http.server 8000
 
 ## Lisanslar
 
-- Fıstık'ın sesi [Piper](https://github.com/rhasspy/piper) ile `tr_TR-dfki-medium` sesinden üretildi. Bu ses modeli **CC BY-NC-SA 4.0** lisanslıdır, bu yüzden kayıtlı sesler yalnızca ticari olmayan kullanım içindir.
+- Fıstık'ın sesi [Piper](https://github.com/rhasspy/piper) ile [99eren99/piper-turkish-tts](https://huggingface.co/99eren99/piper-turkish-tts) erkek ses modelinden üretildi. Model sayfasında lisans belirtilmediği için kayıtlı sesler yalnızca kişisel ve ticari olmayan eğitim amaçlı kullanılmalıdır.
 - Ders içerikleri MEB/TYMM 2026 1. sınıf kitaplarına dayanır. Genel Kültür soruları bu uygulama için özgün hazırlanmıştır ve herhangi bir testin maddesi değildir.
 - Simgedeki baykuş Noto Color Emoji'den alınmıştır (Apache 2.0).

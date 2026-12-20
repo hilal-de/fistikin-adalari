@@ -115,16 +115,13 @@ function ask(stage, q) {
       }
       prompts++; SFX.no(); b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 450);
       if (b._o.speak && q.sayWrong !== false) await say(b._o.speak);
-      if (prompts === 1) {                      // 1. düzey: sözel ipucu, soruyu yeniden dinlet
-        await say(pick(ENCOURAGE)); if (q.hint) await say(q.hint); else await say(q.speak || q.text);
-      } else if (prompts === 2) {               // 2. düzey: seçenek azalt + görsel ipucu
-        b.classList.add('dim');
-        btns.filter(x => x !== right && x !== b).slice(1).forEach(x => x.classList.add('dim'));
-        right.classList.add('glow');
-        await say(q.hint2 || 'Parlayan karta bak.');
-      } else {                                   // 3. düzey: model ol, çocuk taklit etsin
+      if (prompts === 1) {                      // 1. düzey: ipucu + doğru kart parlar, yanlış seçilen söner
+        b.classList.add('dim'); right.classList.add('glow');
+        await say(pick(ENCOURAGE)); if (q.hint) await say(q.hint);
+        if (!done) await say(q.hint2 ? q.hint2 + ' Parlayan karta dokun.' : 'Parlayan karta dokun.');
+      } else {                                   // 2. düzey: model ol, el işaretiyle göster, çocuk taklit etsin
         showModel();
-        await say(q.modelSay || ('Bak, doğrusu bu: ' + (correct.speak || '') + '. Sen de dokun.'));
+        await say(q.modelSay || ('Bak, doğrusu bu: ' + (correct.speak || '') + '. Parlayan karta dokun.'));
       }
     });
     wrap.replay = () => say(q.speak || q.text);
@@ -290,8 +287,7 @@ function build(stage, target, pool, opts = {}) {
         }
       } else {
         errs++; totalErr++; SFX.no(); b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 450);
-        if (errs === 1) { await say('Şimdi hangisi gelecek? Dinle: ' + target[pos]); }
-        else { const nb = nextBtn(); if (nb) nb.classList.add('glow'); await say('Parlayan parçaya dokun.'); }
+        { const nb = nextBtn(); if (nb) nb.classList.add('glow'); await say(errs === 1 ? 'Şimdi hangisi gelecek? ' + target[pos] + '. Parlayan parçaya dokun.' : 'Parlayan parçaya dokun.'); }
       }
     });
   });

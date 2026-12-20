@@ -114,6 +114,8 @@ h1,h2,h3{font-family:var(--title);margin:0;line-height:1.1}
 .opt.right{background:#dcfbe8;box-shadow:0 6px 0 #8fdcb0}
 .opt.wrong{animation:shake .4s}
 .opt.dim{opacity:.25;pointer-events:none}
+/* ipucu ışığı: hangi öğe olursa olsun parlasın */
+.glow{box-shadow:0 0 0 6px var(--hint),0 0 22px 6px rgba(255,216,77,.9)!important;animation:pulse 1s infinite;position:relative;z-index:2;border-radius:14px}
 .opt.glow{box-shadow:0 0 0 6px var(--hint),0 6px 0 #d6e2f0;animation:pulse 1s infinite}
 .opt .hand{position:absolute;font-size:44px;pointer-events:none;animation:tap 0.9s infinite}
 @keyframes tap{50%{transform:translate(6px,8px) scale(.9)}}

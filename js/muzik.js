@@ -114,7 +114,7 @@ const Muzik = {
         say(n + '. Işıklı çubuğa dokun.');
         for (const k of seq) {
           bars[k].classList.add('glow');
-          await new Promise(res => { expect = i => { if (i === k) { expect = null; res(); } else SFX.no(); }; });
+          await new Promise(res => { expect = i => { if (i === k) { expect = null; res(); } else { SFX.no(); say('Işıklı çubuğa dokun.'); } }; });
           bars[k].classList.remove('glow');
         }
         SFX.win(); Store.markDone('mz:xylo'); say(pick(PRAISE) + ' Şarkıyı çaldın!');

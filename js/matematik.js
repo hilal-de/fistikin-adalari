@@ -136,8 +136,8 @@ const Mat = {
       let tries = 0;
       await new Promise(res => {
         Object.entries(cells).forEach(([n, e]) => e.onclick = async () => {
-          if (+n === target) { SFX.ok(); e.classList.remove('q'); e.classList.add('hl'); say(numWord(target)); if (!tries) indep++; Object.values(cells).forEach(x => x.onclick = null); setTimeout(res, 500); }
-          else { tries++; SFX.no(); if (tries === 1) say(`${numWord(+n)} değil. ${step > 0 ? step + ' ileri' : (-step) + ' geri'} say.`); else { cells[target].classList.add('q'); say('Kesikli çizgili kutuya dokun.'); } }
+          if (+n === target) { SFX.ok(); e.classList.remove('q', 'glow'); e.classList.add('hl'); say(numWord(target)); if (!tries) indep++; Object.values(cells).forEach(x => x.onclick = null); setTimeout(res, 500); }
+          else { tries++; SFX.no(); cells[target].classList.add('q', 'glow'); say(tries === 1 ? `${numWord(+n)} değil. ${step > 0 ? step + ' ileri' : (-step) + ' geri'} say. Parlayan kutuya dokun.` : 'Parlayan kutuya dokun.'); }
         });
       });
     }

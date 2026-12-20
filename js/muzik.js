@@ -133,7 +133,7 @@ const Muzik = {
     const b = screen(S.t, { cls: 'stage' });
     coach(b, 'Önce dinle. Sonra “Ritimle söyle” düğmesine bas: her hece yanınca bir alkış yap!', 'Önce dinle. Sonra ritimle söyle düğmesine bas. Her hece yanınca bir alkış yap.');
     b.appendChild(ytLink(S.yt || S.t, 'Şarkıyı YouTube’da dinle', S.ytId));
-    const r = reader(b, S.lines, { title: S.t, mode: 'kelime', center: true });
+    const r = reader(b, S.lines, { title: S.t, mode: 'akici', center: true, rec: true, rate: 1.15, gap: 120 });
     const row = h('<div class="row"><button class="go alt">👏 Ritimle söyle</button></div>'); b.appendChild(row);
     row.firstChild.onclick = async () => {
       TTS.stop(); const g = ++TTS.gen;

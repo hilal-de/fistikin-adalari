@@ -218,3 +218,29 @@ select{font:inherit;font-size:16px;padding:8px;border-radius:12px;border:2px sol
 /* YouTube düğmesi */
 .go.yt{background:#ff0033;box-shadow:0 6px 0 #b30024;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:20px}
 a.chip{text-decoration:none;color:inherit}
+
+/* Çalgı Atölyesi */
+h3.wsh{font-family:var(--title);font-size:20px;margin:18px 4px 8px;color:#334}
+.ws{display:flex;flex-direction:column;align-items:center;gap:14px;margin:14px 0;touch-action:none;user-select:none;-webkit-user-select:none}
+.ws-big{font-size:140px;line-height:1;background:#fff;border-radius:50%;width:240px;height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 0 #d6e2f0;touch-action:none}
+.ws-big small{font-size:18px;color:#667}
+.bump{animation:bump .25s ease-out}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(.9) rotate(-4deg)}100%{transform:scale(1)}}
+.ws-drum{position:relative;width:280px;height:280px}
+.ws-edge{position:absolute;inset:0;border-radius:50%;background:#c58b4a;color:#fff;font-size:20px;font-weight:700;display:flex;align-items:flex-start;justify-content:center;padding-top:14px;box-shadow:0 8px 0 #8a5a2a;touch-action:none}
+.ws-mid{position:absolute;inset:55px;border-radius:50%;background:#f6e7cf;font-size:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;touch-action:none}
+.ws-mid small{font-size:18px;color:#7a5a30;font-weight:700}
+.ws-pic{font-size:110px;line-height:1;transition:transform .2s}
+.blowing .ws-pic{transform:scale(1.12)}
+.ws-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:420px}
+.ws-keys button{background:var(--c);color:#fff;font-family:var(--title);font-size:22px;border-radius:50%;aspect-ratio:1;box-shadow:0 6px 0 rgba(0,0,0,.18);touch-action:none}
+.ws-keys button.on{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18);filter:brightness(1.15)}
+.ws-keys.piano{grid-template-columns:repeat(8,1fr);gap:3px}
+.ws-keys.piano button{border-radius:0 0 10px 10px;aspect-ratio:auto;height:180px;background:#fff;color:#333;border:2px solid #333;border-top:8px solid var(--c);display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-size:16px}
+.ws-keys.piano button.on{background:#ffe9a8}
+.ws-strings{width:100%;max-width:420px;background:#8b5a2b;border-radius:18px;padding:14px 10px;touch-action:none}
+.str{position:relative;height:42px;display:flex;align-items:center}
+.str::before{content:'';position:absolute;left:0;right:0;top:50%;height:var(--w);margin-top:calc(var(--w)/-2);background:linear-gradient(#f3e3a0,#b89a3e);border-radius:3px}
+.str span{position:relative;background:#fff;border-radius:999px;padding:0 8px;font-size:14px;margin-left:4px}
+.str.on::before{animation:twang .5s}
+@keyframes twang{0%,100%{transform:translateY(0)}20%{transform:translateY(-4px)}40%{transform:translateY(3px)}60%{transform:translateY(-2px)}80%{transform:translateY(1px)}}

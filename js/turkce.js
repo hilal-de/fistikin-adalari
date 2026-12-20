@@ -130,7 +130,7 @@ const Turkce = {
     coach(b, 'İstiklâl Marşı’mızı saygı duruşunda, yüzümüz bayrağa dönük okuruz.', 'İstiklal Marşımızı saygı duruşunda, yüzümüz bayrağa dönük okuruz.');
     b.appendChild(h('<div style="font-size:70px">🇹🇷</div>'));
     b.appendChild(ytLink('İstiklal Marşı', 'İstiklâl Marşı’nı YouTube’da dinle', 'Y75Km7dlt94'));
-    reader(b, ['Korkma, sönmez bu şafaklarda yüzen al sancak;', 'Sönmeden yurdumun üstünde tüten en son ocak.', 'O benim milletimin yıldızıdır, parlayacak;', 'O benimdir, o benim milletimindir ancak.', '', 'Çatma, kurban olayım, çehreni ey nazlı hilâl!', 'Kahraman ırkıma bir gül! Ne bu şiddet, bu celâl?', 'Sana olmaz dökülen kanlarımız sonra helâl.', 'Hakkıdır Hakk’a tapan milletimin istiklâl.'], { title: 'İSTİKLÂL MARŞI', mode: 'akici' });
+    reader(b, ['Korkma, sönmez bu şafaklarda yüzen al sancak;', 'Sönmeden yurdumun üstünde tüten en son ocak.', 'O benim milletimin yıldızıdır, parlayacak;', 'O benimdir, o benim milletimindir ancak.', '', 'Çatma, kurban olayım, çehreni ey nazlı hilâl!', 'Kahraman ırkıma bir gül! Ne bu şiddet, bu celâl?', 'Sana olmaz dökülen kanlarımız sonra helâl.', 'Hakkıdır Hakk’a tapan milletimin istiklâl.'], { title: 'İSTİKLÂL MARŞI', mode: 'akici', rec: true });
     b.appendChild(h('<p class="note">Mehmet Âkif Ersoy</p>'));
     endRow(b, [['Bitirdim ⭐', () => { Store.markDone('tr:s:marş'); celebrate(2, 'İstiklâl Marşı’nı okudun!'); }]]);
   }

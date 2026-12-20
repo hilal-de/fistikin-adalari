@@ -214,9 +214,9 @@ function reader(stage, lines, opts = {}) {
         const est = TTS.estimate(text, Store.s.rate);
         let k = 0; mark(0);
         timer = setInterval(() => { if (got) return; k = Math.min(ws.length - 1, k + 1); mark(k); }, est / ws.length);
-        await TTS.say(text, { _g: g, dev: true, onb: e => { if (e.name && e.name !== 'word') return; got = true; let idx = offs.findIndex((x, i) => e.charIndex >= x && (i === offs.length - 1 || e.charIndex < offs[i + 1])); if (idx >= 0) mark(idx); } });
+        await TTS.say(text, { _g: g, dev: !opts.rec, rate: opts.rate, onb: e => { if (e.name && e.name !== 'word') return; got = true; let idx = offs.findIndex((x, i) => e.charIndex >= x && (i === offs.length - 1 || e.charIndex < offs[i + 1])); if (idx >= 0) mark(idx); } });
         clearInterval(timer); ws.forEach(w => w.el.classList.add('done'));
-        await sleep(300);
+        await sleep(opts.gap != null ? opts.gap : 300);
       }
       res = g === TTS.gen; clear();
     }

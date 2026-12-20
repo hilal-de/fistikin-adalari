@@ -172,7 +172,7 @@ const Mat = {
         return { text: `Hangi grupta daha ${more ? 'çok' : 'az'} var?`, speak: `Hangi grupta daha ${more ? 'çok' : 'az'} var?`, options: [{ html: `<div style="font-size:30px;line-height:1.2">${o1.repeat(x)}</div>`, v: 'a', speak: numWord(x) + ' tane' }, { html: `<div style="font-size:30px;line-height:1.2">${o2.repeat(y)}</div>`, v: 'b', speak: numWord(y) + ' tane' }], answer: ans, skill: 'karsilas', fixed: true, cls: 'long', hint: 'İki grubu da tek tek say.' };
       }
       let x = rnd(100), y = rnd(100); if (x === y) y = (x + 7) % 100; const big = i !== 4;
-      return { text: `Hangisi daha ${big ? 'büyük' : 'küçük'}?`, speak: `${numWord(x)} mı, ${numWord(y)} mı? Hangisi daha ${big ? 'büyük' : 'küçük'}?`, options: [x, y].map(n => ({ html: String(n), v: n, speak: numWord(n) })), answer: big ? Math.max(x, y) : Math.min(x, y), skill: 'karsilas2', fixed: true, cls: 'txt', hint: 'Önce onlukları karşılaştır.' };
+      return { text: `Hangisi daha ${big ? 'büyük' : 'küçük'}?`, speak: `${qMi(numWord(x))}, ${qMi(numWord(y))}? Hangisi daha ${big ? 'büyük' : 'küçük'}?`, options: [x, y].map(n => ({ html: String(n), v: n, speak: numWord(n) })), answer: big ? Math.max(x, y) : Math.min(x, y), skill: 'karsilas2', fixed: true, cls: 'txt', hint: 'Önce onlukları karşılaştır.' };
     });
     const r = await runQuiz(b, items); await this.finish('compare', r);
   },
@@ -206,7 +206,7 @@ const Mat = {
       }
       const st = [2, 5, 10][i - 3], a = st * rnd(4);
       const seq = [a, a + st, a + 2 * st, a + 3 * st];
-      return { text: `<div style="font-size:42px">${seq.join(', ')}, ❓</div>Sıradaki sayı hangisi?`, speak: `${seq.map(numWord).join(', ')}. Sıradaki sayı hangisi?`, options: nOpts(a + 4 * st, 100), answer: a + 4 * st, skill: 'oruntu2', cls: 'txt', hint: `Sayılar ${numWord(st)}er ${numWord(st)}er artıyor.` };
+      return { text: `<div style="font-size:42px">${seq.join(', ')}, ❓</div>Sıradaki sayı hangisi?`, speak: `${seq.map(numWord).join(', ')}. Sıradaki sayı hangisi?`, options: nOpts(a + 4 * st, 100), answer: a + 4 * st, skill: 'oruntu2', cls: 'txt', hint: `Sayılar ${DIST[st] || numWord(st)} ${DIST[st] || numWord(st)} artıyor.` };
     });
     const r = await runQuiz(b, items); await this.finish('pattern', r);
   },
@@ -264,7 +264,7 @@ const Mat = {
       return { text: `Hangi kalem daha ${long ? 'uzun' : 'kısa'}?`, speak: `Hangi kalem daha ${long ? 'uzun' : 'kısa'}?`, options: [{ html: bar(w1, '#ff7a3d'), v: 'a', speak: 'turuncu kalem' }, { html: bar(w2, '#2463eb'), v: 'b', speak: 'mavi kalem' }], answer: ans, skill: 'uzunluk', fixed: true, cls: 'long', hint: 'Sol uçları aynı yerden başlıyor. Hangisi daha ileri gidiyor?' };
     });
     items.push(() => { const n = 3 + rnd(6); return { text: `<div style="font-size:30px">✏️ = ${'📎'.repeat(n)}</div>Kalem kaç ataş uzunluğunda?`, speak: 'Kalemin boyunu ataşlarla ölçtük. Kalem kaç ataş uzunluğunda?', options: nOpts(n, 12), answer: n, skill: 'olcme', cls: 'txt' }; });
-    shuffle(pairs).slice(0, 3).forEach(([e1, n1, e2, n2]) => items.push(() => { const heavy = Math.random() < .6; return { text: `<div class="balance">${e1} ⚖️ ${e2}</div>Hangisi daha ${heavy ? 'ağır' : 'hafif'}?`, speak: `${n1} mı, ${n2} mı? Hangisi daha ${heavy ? 'ağır' : 'hafif'}?`, options: [{ html: e1, v: 1, speak: n1 }, { html: e2, v: 2, speak: n2 }], answer: heavy ? 1 : 2, skill: 'kutle', fixed: true, hint: 'Elimizde tutsak hangisi bizi daha çok zorlar?' }; }));
+    shuffle(pairs).slice(0, 3).forEach(([e1, n1, e2, n2]) => items.push(() => { const heavy = Math.random() < .6; return { text: `<div class="balance">${e1} ⚖️ ${e2}</div>Hangisi daha ${heavy ? 'ağır' : 'hafif'}?`, speak: `${qMi(n1)}, ${qMi(n2)}? Hangisi daha ${heavy ? 'ağır' : 'hafif'}?`, options: [{ html: e1, v: 1, speak: n1 }, { html: e2, v: 2, speak: n2 }], answer: heavy ? 1 : 2, skill: 'kutle', fixed: true, hint: 'Elimizde tutsak hangisi bizi daha çok zorlar?' }; }));
     const r = await runQuiz(b, items); await this.finish('measure', r);
   },
 

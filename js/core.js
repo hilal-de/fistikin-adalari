@@ -44,7 +44,8 @@ const VOICE = {
   idx2: null, loading2: null, t0: Date.now(),
   load() {
     if (this.loading) return this.loading;
-    this.loading = fetch('ses/index.json?v=2').then(r => r.ok ? r.json() : null).then(j => { this.idx = j && j.k ? j.k : false; }).catch(() => { this.idx = false; });
+    if (Store.s.engine !== 'cihaz') this.loadFull();
+    this.loading = fetch('ses/index.json?v=3').then(r => r.ok ? r.json() : null).then(j => { this.idx = j && j.k ? j.k : false; }).catch(() => { this.idx = false; });
     return this.loading;
   },
   /* cihazda Türkçe konuşma yoksa (ör. bazı uygulama içi tarayıcılar) tüm harf, hece, kelime ve metinler
@@ -52,7 +53,7 @@ const VOICE = {
   noDevice() { return !TTS.ok || TTS.mute >= 2 || (TTS.ready && !TTS.voices.length && Date.now() - this.t0 > 2500); },
   loadFull() {
     if (this.loading2) return this.loading2;
-    this.loading2 = fetch('ses2/index.json?v=2').then(r => r.ok ? r.json() : null).then(j => { this.idx2 = j && j.k ? j.k : false; }).catch(() => { this.idx2 = false; });
+    this.loading2 = fetch('ses2/index.json?v=3').then(r => r.ok ? r.json() : null).then(j => { this.idx2 = j && j.k ? j.k : false; }).catch(() => { this.idx2 = false; });
     return this.loading2;
   },
   on() { return !!this.idx && (Store.s.engine !== 'cihaz' || this.noDevice()); },
@@ -74,7 +75,7 @@ const VOICE = {
   },
   async buf(b) {
     if (this.cache.has(b)) { const v = this.cache.get(b); this.cache.delete(b); this.cache.set(b, v); return v; }
-    const url = typeof b === 'string' && b[0] === 'x' ? 'ses2/p' + b.slice(1) + '.mp3?v=2' : 'ses/p' + b + '.mp3?v=2';
+    const url = typeof b === 'string' && b[0] === 'x' ? 'ses2/p' + b.slice(1) + '.mp3?v=3' : 'ses/p' + b + '.mp3?v=3';
     const p = fetch(url).then(r => r.arrayBuffer()).then(a => new Promise((res, rej) => SFX.ac().decodeAudioData(a, res, rej)));
     this.cache.set(b, p); if (this.cache.size > 5) this.cache.delete(this.cache.keys().next().value);
     try { return await p; } catch (e) { this.cache.delete(b); throw e; }
@@ -137,10 +138,15 @@ const TTS = {
       const fin = () => { if (finished) return; finished = true; Owl.talk(false); resolve(g === this.gen); };
       Owl.talk(true);
       const est = this.estimate(text, rate);
-      const full = VOICE.noDevice();
+      /* Fıstık'ın sesi seçiliyse harf, hece ve kelimeler dahil her şey aynı erkek sesle söylenir */
+      const full = !opt._nofull && (VOICE.noDevice() || Store.s.engine !== 'cihaz');
       if (full) VOICE.loadFull();
       if (VOICE.on() && (!opt.dev || full)) {
-        const segs = VOICE.find(text, full);
+        let segs = VOICE.find(text, full);
+        if ((!segs || !segs.length) && full && VOICE.idx2 == null && VOICE.loading2) {
+          VOICE.loading2.then(() => { const s2 = VOICE.find(text, true); if (g !== this.gen) return fin(); if (s2 && s2.length) { VOICE.stop(); try { speechSynthesis.cancel(); } catch (e) { } VOICE.play(s2, g, opt.onb).then(fin, fin); } else { this.say(text, Object.assign({}, opt, { _g: g, _nofull: true })).then(fin, fin); } });
+          return;
+        }
         if (segs && segs.length) {
           VOICE.stop(); try { speechSynthesis.cancel(); } catch (e) { }
           VOICE.play(segs, g, opt.onb).then(fin, fin); return;
@@ -307,6 +313,10 @@ const PRAISE = ['Aferin!', 'Harika!', 'Çok güzel!', 'Süpersin!', 'Bravo!', '�
 const ENCOURAGE = ['Bir daha deneyelim.', 'Haydi tekrar bakalım.', 'Az kaldı, birlikte bulalım.'];
 
 /* sayıyı yazıyla (TTS yedeği ve ekranda) */
+/* soru eki: son ünlüye göre mı / mi / mu / mü */
+function qMi(w) { const v = (String(w).match(/[aeıioöuü](?=[^aeıioöuü]*$)/i) || ['a'])[0]; return w + ' ' + ({ a: 'mı', ı: 'mı', e: 'mi', i: 'mi', o: 'mu', u: 'mu', ö: 'mü', ü: 'mü' })[v]; }
+/* üleştirme: ikişer, beşer, onar */
+const DIST = { 1: 'birer', 2: 'ikişer', 3: 'üçer', 4: 'dörder', 5: 'beşer', 6: 'altışar', 7: 'yedişer', 8: 'sekizer', 9: 'dokuzar', 10: 'onar', 20: 'yirmişer', 100: 'yüzer' };
 function numWord(n) {
   const b = ['sıfır', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'];
   const o = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'];

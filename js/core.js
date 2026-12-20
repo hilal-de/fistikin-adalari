@@ -45,7 +45,7 @@ const VOICE = {
   load() {
     if (this.loading) return this.loading;
     if (Store.s.engine !== 'cihaz') this.loadFull();
-    this.loading = fetch('ses/index.json?v=3').then(r => r.ok ? r.json() : null).then(j => { this.idx = j && j.k ? j.k : false; }).catch(() => { this.idx = false; });
+    this.loading = fetch('ses/index.json?v=4').then(r => r.ok ? r.json() : null).then(j => { this.idx = j && j.k ? j.k : false; }).catch(() => { this.idx = false; });
     return this.loading;
   },
   /* cihazda Türkçe konuşma yoksa (ör. bazı uygulama içi tarayıcılar) tüm harf, hece, kelime ve metinler
@@ -53,7 +53,7 @@ const VOICE = {
   noDevice() { return !TTS.ok || TTS.mute >= 2 || (TTS.ready && !TTS.voices.length && Date.now() - this.t0 > 2500); },
   loadFull() {
     if (this.loading2) return this.loading2;
-    this.loading2 = fetch('ses2/index.json?v=3').then(r => r.ok ? r.json() : null).then(j => { this.idx2 = j && j.k ? j.k : false; }).catch(() => { this.idx2 = false; });
+    this.loading2 = fetch('ses2/index.json?v=4').then(r => r.ok ? r.json() : null).then(j => { this.idx2 = j && j.k ? j.k : false; }).catch(() => { this.idx2 = false; });
     return this.loading2;
   },
   on() { return !!this.idx && (Store.s.engine !== 'cihaz' || this.noDevice()); },
@@ -75,7 +75,7 @@ const VOICE = {
   },
   async buf(b) {
     if (this.cache.has(b)) { const v = this.cache.get(b); this.cache.delete(b); this.cache.set(b, v); return v; }
-    const url = typeof b === 'string' && b[0] === 'x' ? 'ses2/p' + b.slice(1) + '.mp3?v=3' : 'ses/p' + b + '.mp3?v=3';
+    const url = typeof b === 'string' && b[0] === 'x' ? 'ses2/p' + b.slice(1) + '.mp3?v=4' : 'ses/p' + b + '.mp3?v=4';
     const p = fetch(url).then(r => r.arrayBuffer()).then(a => new Promise((res, rej) => SFX.ac().decodeAudioData(a, res, rej)));
     this.cache.set(b, p); if (this.cache.size > 5) this.cache.delete(this.cache.keys().next().value);
     try { return await p; } catch (e) { this.cache.delete(b); throw e; }

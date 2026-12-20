@@ -64,7 +64,7 @@ const PIC = {
   // Türkçe: zıt ve eş anlamlılar
   'büyük': '🐘', 'küçük': '🐭', 'uzun': '🦒', 'kısa': '🐁', 'sıcak': '🔥', 'soğuk': '🧊', 'açık': '🔓', 'kapalı': '🔒', 'hızlı': '🐇', 'yavaş': '🐢',
   'gece': '🌙', 'gündüz': '☀️', 'ağır': '🏋️', 'hafif': '🪶', 'iyi': '👍', 'kötü': '👎', 'ıslak': '💦', 'kuru': '🏜️', 'yeni': '✨', 'eski': '🏚️',
-  'dolu': '🥛', 'boş': '🫙', 'güzel': '🌸', 'çirkin': '👺', 'şişman': '🐷', 'zayıf': '🦩', 'aşağı': '⬇️', 'yukarı': '⬆️', 'ileri': '➡️', 'geri': '⬅️',
+  'dolu': '🥛', 'boş': '🫙', 'güzel': '🌸', 'çirkin': '🥀', 'şişman': '🐘', 'zayıf': '🦩', 'aşağı': '⬇️', 'yukarı': '⬆️', 'ileri': '➡️', 'geri': '⬅️',
   'mutlu': '😊', 'üzgün': '😢', 'okul': '🏫', 'mektep': '🏫', 'öğrenci': '🧒', 'talebe': '🧒', 'al': '🟥', 'siyah': '⬛', 'kara': '⬛',
   'cevap': '💬', 'yanıt': '💬', 'soru': '❓', 'sual': '❓', 'hediye': '🎁', 'armağan': '🎁', 'millet': '👨‍👩‍👧‍👦', 'ulus': '👨‍👩‍👧‍👦', 'yıl': '📆', 'sene': '📆',
   'beyaz': '⬜', 'ak': '⬜', 'hekim': '🧑‍⚕️', 'kelime': '🔤', 'sözcük': '🔤',

@@ -357,7 +357,7 @@ const Okuma = {
     const b = screen(kind === 'h2' ? 'İki Harfli Heceler' : 'Üç Harfli Heceler');
     const list = this.known(kind);
     if (!list.length) { coach(b, 'Henüz bu türden hece öğrenmedik. Harf Yolu’na devam edelim!', 'Henüz bu türden hece öğrenmedik. Harf yoluna devam edelim.'); toPath(b); return; }
-    coach(b, 'Heceye dokun: önce sesleri, sonra heceyi duyacaksın. Sessiz harfle başlayanlar en üstte.', 'Heceye dokun. Önce sesleri, sonra heceyi duyacaksın.');
+    coach(b, 'Heceye dokun ve dinle. Sessiz harfle başlayanlar en üstte.', 'Heceye dokun ve dinle.');
     const row = h('<div class="row" style="margin:12px 0"><button class="go">🎯 Hece oyunu</button></div>'); b.appendChild(row);
     row.firstChild.onclick = () => Nav.go(() => this.sylGame(kind));
     const byL = {};
@@ -368,7 +368,7 @@ const Okuma = {
       const g = h('<div class="row" style="justify-content:flex-start"></div>'); b.appendChild(g);
       sorted.forEach(s => {
         const t = h(`<button class="tl" style="${isVowel(s[0]) ? '' : 'background:#fff4dc'}">${esc(s)}</button>`);
-        t.onclick = () => TTS.seq([...s.split('').map(ch => ({ text: letterSay(ch), rate: .8 })), { text: s, rate: .8 }], i => { t.classList.toggle('glow', i >= 0); });
+        t.onclick = () => TTS.seq([{ text: s, rate: .8 }], i => { t.classList.toggle('glow', i >= 0); });
         g.appendChild(t);
       });
     });
@@ -394,7 +394,7 @@ const Okuma = {
     const t = h(`<div class="card" style="overflow-x:auto"><table style="border-collapse:separate;border-spacing:6px;margin:auto;font-size:30px"></table></div>`);
     const tb = t.querySelector('table');
     tb.innerHTML = `<tr><td></td>${vow.map(v => `<th class="vow">${v}</th>`).join('')}</tr>` + cons.map(c => `<tr><th class="cons">${c}</th>${vow.map(v => `<td><button class="tl" style="font-size:28px;padding:6px 12px" data-s="${c + v}">${c + v}</button></td>`).join('')}</tr>`).join('');
-    $$('[data-s]', tb).forEach(x => x.onclick = () => { const s = x.dataset.s; TTS.seq([{ text: letterSay(s[0]), rate: .8 }, { text: s[1] }, { text: s, rate: .8 }], i => x.classList.toggle('glow', i >= 0)); });
+    $$('[data-s]', tb).forEach(x => x.onclick = () => { const s = x.dataset.s; TTS.seq([{ text: s, rate: .8 }], i => x.classList.toggle('glow', i >= 0)); });
     b.appendChild(t);
     b.appendChild(h('<p class="note" style="text-align:center">Tablo yalnızca öğrenilmiş harflerle oluşturulur; her yeni harfte büyür.</p>'));
     endRow(b, [['🎯 Hece oyunu', () => Nav.go(() => this.sylGame('h2'))], ['Bitirdim ⭐', () => celebrate(1, 'Hece tablosunu inceledin!'), 'alt']]);

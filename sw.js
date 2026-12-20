@@ -1,9 +1,9 @@
 /* Fıstık'ın Adaları — çevrimdışı çalışma. Uygulama dosyaları önce internetten, yoksa önbellekten;
    ses dosyaları önce önbellekten gelir (bir kez dinlenen ses internetsiz de çalar). */
-const V = 'fistik-v8';
+const V = 'fistik-v9';
 const SHELL = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'js/core.js', 'js/pics.js', 'js/engine.js', 'js/okuma-data.js', 'js/kitaplik.js', 'js/okuma.js', 'js/matematik.js',
-  'js/turkce.js', 'js/hayat.js', 'js/genel.js', 'js/genel-ek.js', 'js/muzik.js', 'js/calgi.js', 'js/app.js', 'ses/index.json?v=4', 'ses/sessiz.mp3'];
+  'js/turkce.js', 'js/hayat.js', 'js/genel.js', 'js/genel-ek.js', 'js/muzik.js', 'js/calgi.js', 'js/app.js', 'ses/index.json?v=5', 'ses/sessiz.mp3'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

@@ -233,17 +233,19 @@ function reader(stage, lines, opts = {}) {
 /* ---------- birleştirme animasyonu: n + e → ne ---------- */
 async function blend(stage, parts, result, opts = {}) {
   const b = h(`<div class="blend"></div>`);
+  const letters = parts.every(p => p.length === 1);
   parts.forEach((p, i) => {
     if (i) b.appendChild(h('<span class="plus">+</span>'));
     const s = h(`<span class="${isVowel(p[0]) && p.length === 1 ? 'vow' : (p.length === 1 ? 'cons' : '')}">${esc(p)}</span>`);
-    s.onclick = () => say(p.length === 1 ? letterSay(p) : p);
+    /* hecede harfler tek tek seslendirilmez (birleştirerek okumayı bozar): harfe dokununca hecenin tamamı söylenir */
+    s.onclick = () => say(letters ? result : p);
     b.appendChild(s);
   });
   stage.appendChild(b);
   const spans = $$('span:not(.plus)', b);
   for (let i = 0; i < parts.length; i++) {
     spans[i].classList.add('tok', 'on');
-    await say(parts[i].length === 1 ? letterSay(parts[i]) : parts[i], { rate: .8 });
+    if (letters) await sleep(450); else await say(parts[i], { rate: .8 });
     spans[i].classList.remove('on');
     await sleep(150);
   }

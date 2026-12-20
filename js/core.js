@@ -49,7 +49,7 @@ const VOICE = {
   },
   /* cihazda Türkçe konuşma yoksa (ör. bazı uygulama içi tarayıcılar) tüm harf, hece, kelime ve metinler
      için kayıtlı erkek sesin tam paketi (ses2) kullanılır */
-  noDevice() { return !TTS.ok || (TTS.ready && !TTS.voices.length && Date.now() - this.t0 > 2500); },
+  noDevice() { return !TTS.ok || TTS.mute >= 2 || (TTS.ready && !TTS.voices.length && Date.now() - this.t0 > 2500); },
   loadFull() {
     if (this.loading2) return this.loading2;
     this.loading2 = fetch('ses2/index.json').then(r => r.ok ? r.json() : null).then(j => { this.idx2 = j && j.k ? j.k : false; }).catch(() => { this.idx2 = false; });
@@ -153,11 +153,18 @@ const TTS = {
         u.lang = 'tr-TR'; if (this.voice) u.voice = this.voice;
         u.rate = Math.max(.4, Math.min(1.6, rate)); u.pitch = opt.pitch || (this.voice && this.isMale(this.voice) ? 1 : 1.08);
         if (opt.onb) u.onboundary = opt.onb;
+        let started = false; u.onstart = () => { started = true; this.mute = 0; };
         u.onend = fin; u.onerror = fin;
         speechSynthesis.speak(u);
         setTimeout(fin, est * 2.2 + 1500);
         /* bazı tarayıcılar sesi hiç başlatmaz: 2 sn içinde başlamadıysa tahmini süreyle devam */
-        setTimeout(() => { try { if (!speechSynthesis.speaking && !finished) setTimeout(fin, Math.max(0, est - 1800)); } catch (e) { } }, 1800);
+        setTimeout(() => {
+          if (finished || started) return;
+          /* cihaz sesi başlamadı: iki kez olursa bundan sonra her şey Fıstık'ın kayıtlı sesiyle söylenir */
+          this.mute = (this.mute || 0) + 1;
+          try { speechSynthesis.cancel(); } catch (e) { }
+          VOICE.loadFull().then(() => { const segs = VOICE.idx && VOICE.find(text, true); if (segs && segs.length && !finished && g === this.gen) VOICE.play(segs, g, opt.onb).then(fin, fin); else setTimeout(fin, Math.max(0, est - 1800)); });
+        }, 1800);
       } catch (e) { setTimeout(fin, est); }
     });
   },

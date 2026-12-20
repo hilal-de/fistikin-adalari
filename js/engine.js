@@ -399,6 +399,15 @@ async function learnCards(stage, cards, title = 'Önce öğrenelim') {
 const aPic = t => withPic(esc(t), t);
 
 /* ekranın altında her zaman görünen ilerleme düğmeleri */
+/* YouTube'da dinle: şarkı ve marşların ezgili hâli (arama sayfası her zaman çalışır) */
+function ytLink(query, label, id) {
+  const search = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+  const w = h(`<div class="row" style="justify-content:center;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap">
+    <a class="go yt" target="_blank" rel="noopener" href="${id ? 'https://www.youtube.com/watch?v=' + id : search}">▶️ ${esc(label || 'YouTube’da dinle')}</a>
+    ${id ? `<a class="chip" target="_blank" rel="noopener" href="${search}">🔎 Başka kayıt</a>` : ''}</div>`);
+  $$('a', w).forEach(a => a.onclick = () => TTS.stop());
+  return w;
+}
 function endRow(stage, items) {
   const r = h('<div class="row endrow" style="flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 8px"></div>');
   items.forEach(([label, fn, cls]) => {

@@ -2,11 +2,11 @@
 'use strict';
 const NOTES = [['do', 261.63, '#e5484d'], ['re', 293.66, '#ff7a3d'], ['mi', 329.63, '#ffb020'], ['fa', 349.23, '#2fbf71'], ['sol', 392.0, '#14b8a6'], ['la', 440.0, '#2463eb'], ['si', 493.88, '#7c3aed'], ['do²', 523.25, '#d946ef']];
 const SONGS = [
-  { t: 'Leylek Leylek Havada', k: 'Tekerleme', lines: ['Leylek leylek havada', 'Yumurtası tavada', 'Yumurtanın içi yok', 'Sarı kızın suçu yok', 'Leylek leylek lekirdek', 'Hani bana çekirdek', 'Çekirdeğin içi yok', 'Sarı kızın suçu yok'] },
-  { t: 'Elim Elim Epelek', k: 'Sayışmaca', lines: ['Elim elim epelek', 'Elden çıkan topalak', 'Topalağın yarısı', 'Bit pirenin karısı', 'Adem budem sil bunu, süpür bunu, çıkar bunu', 'Bindim deve boynuna', 'Sürdüm Halep yoluna', 'Halep yolu bit pazar', 'İçinde ayı gezer'] },
-  { t: 'Dandini Dandini Dastana', k: 'Ninni', lines: ['Dandini dandini dastana', 'Danalar girmiş bostana', 'Kov bostancı danayı', 'Yemesin lahanayı', 'Dandini dandini danalı bebek', 'Elleri kolları kınalı bebek', 'Annesi babası çok sever', 'Uyusun da büyüsün nazlı bebek'] },
-  { t: 'Şeftali Ağaçları', k: 'Türkü (Sinop)', lines: ['Şeftali ağaçları', 'Türlü çiçek başları', 'Yaktı yandırdı beni', 'Yarin hilal kaşları', 'Tin tin tinimini hanım', 'Seni seviyor canım'] },
-  { t: 'Kâtibim', k: 'Türkü (İstanbul)', lines: ['Üsküdar’a gider iken aldı da bir yağmur', 'Kâtibimin setresi uzun, eteği çamur', 'Kâtip uykudan uyanmış gözleri mahmur', 'Kâtip benim ben kâtibin, el ne karışır', 'Kâtibime kolalı da gömlek ne güzel yaraşır'] }
+  { t: 'Leylek Leylek Havada', ytId: 'GxzqLOAbYpo', yt: 'Leylek Leylek Havada tekerleme çocuk şarkısı', k: 'Tekerleme', lines: ['Leylek leylek havada', 'Yumurtası tavada', 'Yumurtanın içi yok', 'Sarı kızın suçu yok', 'Leylek leylek lekirdek', 'Hani bana çekirdek', 'Çekirdeğin içi yok', 'Sarı kızın suçu yok'] },
+  { t: 'Elim Elim Epelek', yt: 'Elim Elim Epelek sayışmaca', k: 'Sayışmaca', lines: ['Elim elim epelek', 'Elden çıkan topalak', 'Topalağın yarısı', 'Bit pirenin karısı', 'Adem budem sil bunu, süpür bunu, çıkar bunu', 'Bindim deve boynuna', 'Sürdüm Halep yoluna', 'Halep yolu bit pazar', 'İçinde ayı gezer'] },
+  { t: 'Dandini Dandini Dastana', ytId: 'VosY7L4XvJQ', yt: 'Dandini Dandini Dastana ninni', k: 'Ninni', lines: ['Dandini dandini dastana', 'Danalar girmiş bostana', 'Kov bostancı danayı', 'Yemesin lahanayı', 'Dandini dandini danalı bebek', 'Elleri kolları kınalı bebek', 'Annesi babası çok sever', 'Uyusun da büyüsün nazlı bebek'] },
+  { t: 'Şeftali Ağaçları', ytId: '7dkn1OAW27Q', yt: 'Şeftali Ağaçları Sinop türküsü', k: 'Türkü (Sinop)', lines: ['Şeftali ağaçları', 'Türlü çiçek başları', 'Yaktı yandırdı beni', 'Yarin hilal kaşları', 'Tin tin tinimini hanım', 'Seni seviyor canım'] },
+  { t: 'Kâtibim', ytId: 'SymcEAeYGOw', yt: 'Üsküdara Gider İken Kâtibim türküsü', k: 'Türkü (İstanbul)', lines: ['Üsküdar’a gider iken aldı da bir yağmur', 'Kâtibimin setresi uzun, eteği çamur', 'Kâtip uykudan uyanmış gözleri mahmur', 'Kâtip benim ben kâtibin, el ne karışır', 'Kâtibime kolalı da gömlek ne güzel yaraşır'] }
 ];
 const Muzik = {
   sections: [['🇹🇷', 'İstiklâl Marşı’nın Ögeleri', 'bayrak, saygı duruşu', 'anthem'], ['🌳', 'Doğadan ve Çevreden Sesler', 'doğal mı, yapay mı?', 'sounds'], ['🎚️', 'Sesin Özellikleri', 'ince-kalın, uzun-kısa…', 'props'], ['👏', 'Ritim Yankısı', 'dinle ve tekrar et', 'rhythm'], ['🎹', 'Renkli Ksilofon', 'do re mi', 'xylo'], ['🎤', 'Birlikte Söyleyelim', 'tekerleme, sayışmaca, ninni, türkü', 'songs'], ['🥁', 'Çalgıları Tanıyalım', 'vurmalı çalgılar', 'instr'], ['🎧', 'Dinleme ve Şarkı Kuralları', 'kulak ve ses sağlığı', 'rules']],
@@ -21,8 +21,8 @@ const Muzik = {
   async anthem() {
     const b = screen('İstiklâl Marşı’nın Ögeleri', { cls: 'stage' });
     const c = coach(b, 'Türk milletinin bağımsızlık sembolleri Türk bayrağı ve İstiklâl Marşı’dır. İstiklâl Marşı’nı yüzümüz bayrağa dönük, saygı duruşunda dinler ve söyleriz.', 'Türk milletinin bağımsızlık sembolleri Türk bayrağı ve İstiklal Marşıdır. İstiklal Marşını yüzümüz bayrağa dönük, saygı duruşunda dinler ve söyleriz.');
-    b.appendChild(h('<div style="font-size:90px">🇹🇷 🧍</div>'));
-    await c.spoken; await waitGo(b); c.remove(); $$('div[style*="font-size:90px"]', b).forEach(x => x.remove());
+    b.appendChild(h('<div style="font-size:90px">🇹🇷 🧍</div>')); const yt = ytLink('İstiklal Marşı', 'İstiklâl Marşı’nı YouTube’da dinle', 'Y75Km7dlt94'); b.appendChild(yt);
+    await c.spoken; await waitGo(b); c.remove(); $$('div[style*="font-size:90px"]', b).forEach(x => x.remove()); yt.remove();
     const r = await runQuiz(b, [
       () => ({ text: 'İstiklâl Marşı okunurken nasıl dururuz?', speak: 'İstiklal Marşı okunurken nasıl dururuz?', options: [['🧍 Saygı duruşunda', 'a'], ['🏃 Koşarak', 'b'], ['🪑 Oturup konuşarak', 'c']].map(([x, v]) => ({ html: x, v, speak: x.slice(2) })), answer: 'a', skill: 'mz1', cls: 'long', pics: true }),
       () => ({ text: 'Bayrağımızın kırmızı rengi neyi temsil eder?', speak: 'Bayrağımızın kırmızı rengi neyi temsil eder?', options: ['Şehitlerimizin kanını', 'Gül çiçeğini', 'Domatesi'].map(x => ({ html: x, v: x, speak: x })), answer: 'Şehitlerimizin kanını', skill: 'mz1', cls: 'long', pics: true }),
@@ -132,6 +132,7 @@ const Muzik = {
   song(S, k) {
     const b = screen(S.t, { cls: 'stage' });
     coach(b, 'Önce dinle. Sonra “Ritimle söyle” düğmesine bas: her hece yanınca bir alkış yap!', 'Önce dinle. Sonra ritimle söyle düğmesine bas. Her hece yanınca bir alkış yap.');
+    b.appendChild(ytLink(S.yt || S.t, 'Şarkıyı YouTube’da dinle', S.ytId));
     const r = reader(b, S.lines, { title: S.t, mode: 'kelime', center: true });
     const row = h('<div class="row"><button class="go alt">👏 Ritimle söyle</button></div>'); b.appendChild(row);
     row.firstChild.onclick = async () => {

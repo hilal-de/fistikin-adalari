@@ -139,9 +139,11 @@ const TTS = {
       Owl.talk(true);
       const est = this.estimate(text, rate);
       /* Fıstık'ın sesi seçiliyse harf, hece ve kelimeler dahil her şey aynı erkek sesle söylenir */
-      const full = !opt._nofull && (VOICE.noDevice() || Store.s.engine !== 'cihaz');
+      /* tek harf ve heceler (en çok 3 harflik tek parça) kayıtlı seste net çıkmıyor: cihaz sesi varsa onunla söylenir */
+      const k0 = VOICE.key(text), tiny = k0.length <= 3 && !k0.includes(' ') && this.ok && this.voices.length > 0;
+      const full = !opt._nofull && !tiny && (VOICE.noDevice() || Store.s.engine !== 'cihaz');
       if (full) VOICE.loadFull();
-      if (VOICE.on() && (!opt.dev || full)) {
+      if (VOICE.on() && (!opt.dev || full) ) {
         let segs = VOICE.find(text, full);
         if ((!segs || !segs.length) && full && VOICE.idx2 == null && VOICE.loading2) {
           VOICE.loading2.then(() => { const s2 = VOICE.find(text, true); if (g !== this.gen) return fin(); if (s2 && s2.length) { VOICE.stop(); try { speechSynthesis.cancel(); } catch (e) { } VOICE.play(s2, g, opt.onb).then(fin, fin); } else { this.say(text, Object.assign({}, opt, { _g: g, _nofull: true })).then(fin, fin); } });
@@ -165,7 +167,7 @@ const TTS = {
         setTimeout(fin, est * 2.2 + 1500);
         /* bazı tarayıcılar sesi hiç başlatmaz: 2 sn içinde başlamadıysa tahmini süreyle devam */
         setTimeout(() => {
-          if (finished || started) return;
+          if (finished || started || tiny) return;
           /* cihaz sesi başlamadı: iki kez olursa bundan sonra her şey Fıstık'ın kayıtlı sesiyle söylenir */
           this.mute = (this.mute || 0) + 1;
           try { speechSynthesis.cancel(); } catch (e) { }

@@ -144,7 +144,10 @@ const TTS = {
       const est = this.estimate(text, rate);
       /* Fıstık'ın sesi seçiliyse harf, hece ve kelimeler dahil her şey aynı erkek sesle söylenir */
       /* tek harf ve heceler (en çok 3 harflik tek parça) kayıtlı seste net çıkmıyor: cihaz sesi varsa onunla söylenir */
-      const k0 = VOICE.key(text), tiny = k0.length <= 3 && !k0.includes(' ') && this.ok && this.voices.length > 0;
+      const k0 = VOICE.key(text), V0 = /[aeıioöuüâîû]/;
+      /* cihaz sesine yalnızca tek harf ve sessiz+sesli heceler (na, fı) gider; "üm", "an", "tık" gibi heceleri
+         telefon sesi harf harf okuyabildiği için bunlar Fıstık'ın kayıtlı sesiyle söylenir */
+      const tiny = !k0.includes(' ') && (k0.length === 1 || (k0.length === 2 && !V0.test(k0[0]) && V0.test(k0[1]))) && this.ok && this.voices.length > 0;
       const full = !opt._nofull && !tiny && (VOICE.noDevice() || Store.s.engine !== 'cihaz');
       if (full) VOICE.loadFull();
       if (VOICE.on() && (!opt.dev || full) ) {

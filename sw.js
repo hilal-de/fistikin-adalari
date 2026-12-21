@@ -1,6 +1,6 @@
 /* Fıstık'ın Adaları — çevrimdışı çalışma. Uygulama dosyaları önce internetten, yoksa önbellekten;
    ses dosyaları önce önbellekten gelir (bir kez dinlenen ses internetsiz de çalar). */
-const V = 'fistik-v12';
+const V = 'fistik-v13';
 const SHELL = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'js/core.js', 'js/pics.js', 'js/engine.js', 'js/okuma-data.js', 'js/kitaplik.js', 'js/okuma.js', 'js/matematik.js',
   'js/turkce.js', 'js/hayat.js', 'js/genel.js', 'js/genel-ek.js', 'js/muzik.js', 'js/calgi.js', 'js/app.js', 'ses/index.json?v=5', 'ses/sessiz.mp3'];

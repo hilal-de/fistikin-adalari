@@ -147,7 +147,9 @@ const TTS = {
       const k0 = VOICE.key(text), V0 = /[aeıioöuüâîû]/;
       /* cihaz sesine yalnızca tek harf ve sessiz+sesli heceler (na, fı) gider; "üm", "an", "tık" gibi heceleri
          telefon sesi harf harf okuyabildiği için bunlar Fıstık'ın kayıtlı sesiyle söylenir */
-      const tiny = !k0.includes(' ') && (k0.length === 1 || (k0.length === 2 && !V0.test(k0[0]) && V0.test(k0[1]))) && this.ok && this.voices.length > 0;
+      /* telefonun kısaltma sandığı heceler (no → numara, sa → saat) de kayıtlı sesle */
+      const ABBR = { no: 1, sa: 1, dk: 1, sn: 1 };
+      const tiny = !k0.includes(' ') && !ABBR[k0] && (k0.length === 1 || (k0.length === 2 && !V0.test(k0[0]) && V0.test(k0[1]))) && this.ok && this.voices.length > 0;
       const full = !opt._nofull && !tiny && (VOICE.noDevice() || Store.s.engine !== 'cihaz');
       if (full) VOICE.loadFull();
       if (VOICE.on() && (!opt.dev || full) ) {

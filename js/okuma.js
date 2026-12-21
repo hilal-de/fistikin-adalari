@@ -2,7 +2,9 @@
 'use strict';
 const Okuma = {
   /* kaç harf ustalıkla tamamlandı → şu anki harf sırası */
-  cur() { let c = 0; while (c < LETTERS.length && Store.d.letters[LETTERS[c].l] && Store.d.letters[LETTERS[c].l].m) c++; return Math.min(c, LETTERS.length - 1); },
+  /* veli/öğretmen "öğrendiğimiz harfler" şeridinden son harfi seçer (upTo); seçilmemişse ilerlemeye göre */
+  sel() { const u = Store.s.upTo; return Number.isInteger(u) && u >= 0 ? Math.min(u, LETTERS.length - 1) : -1; },
+  cur() { if (this.sel() >= 0) return this.sel(); let c = 0; while (c < LETTERS.length && Store.d.letters[LETTERS[c].l] && Store.d.letters[LETTERS[c].l].m) c++; return Math.min(c, LETTERS.length - 1); },
   open(i) { return Store.s.unlockAll || i <= this.cur(); },
   maxIdx() { return Store.s.unlockAll ? LETTERS.length - 1 : this.cur(); },
   /* öğrenilmiş harflerle okunabilir öğeler */
@@ -29,6 +31,16 @@ const Okuma = {
       ['💬', 'Cümleler', 'Kelimeden cümleye', () => Nav.go(() => this.sentences())],
       ['📖', 'Metinler', 'Oku ve anla', () => Nav.go(() => this.texts())]
     ];
+    /* öğrendiğimiz harfler: aynı sırayla; son öğrenilen harfe dokununca ona kadar olanlar seçilir, aşağıdaki her şey yalnızca bu harflerle çalışır */
+    const strip = h(`<div class="card" style="padding:10px 12px;margin-top:10px"><div style="font-weight:700;font-size:17px;margin-bottom:6px">Öğrendiğimiz harfler <small style="font-weight:400;color:#667">(son öğrendiğiniz harfe dokunun)</small></div><div class="row" style="gap:6px;justify-content:flex-start;flex-wrap:wrap"></div></div>`);
+    const sr = strip.querySelector('.row'); const upTo = this.cur();
+    LETTERS.forEach((x, i) => {
+      const on = i <= upTo;
+      const bt = h(`<button class="lsel" style="min-width:40px;height:44px;border-radius:12px;font:700 22px Andika,'Andika New Basic',sans-serif;border:2px solid ${on ? (isVowel(x.l) ? '#e5484d' : '#2463eb') : '#d6dbe6'};background:${on ? (isVowel(x.l) ? '#ffe9ea' : '#e6eeff') : '#fff'};color:${on ? (isVowel(x.l) ? '#e5484d' : '#2463eb') : '#9aa3b5'}">${x.l}</button>`);
+      bt.onclick = () => { SFX.click(); Store.s.upTo = i; Store.s.unlockAll = false; Store.save(); Nav.stack.pop(); Nav.go(() => this.home()); };
+      sr.appendChild(bt);
+    });
+    b.appendChild(strip);
     const g = h('<div class="grid" style="margin-top:14px"></div>'); b.appendChild(g);
     items.forEach(([i, n, s, f]) => { const t = h(`<button class="tile"><div class="ti">${i}</div><div class="tn">${n}</div><div class="ts">${esc(s)}</div></button>`); t.onclick = () => { SFX.click(); f(); }; g.appendChild(t); });
   },

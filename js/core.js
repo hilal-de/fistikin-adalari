@@ -20,9 +20,13 @@ const Store = {
   load() {
     try { this.d = JSON.parse(localStorage.getItem(this.key) || 'null'); } catch (e) { this.d = null; }
     if (!this.d) this.d = {};
-    const def = { stars: 0, done: {}, skill: {}, srs: {}, letters: {}, settings: { rate: 0.8, voice: '', engine: 'fistik', unlockAll: false, sylColor: true }, adult: {}, log: [] };
+    const def = { stars: 0, done: {}, skill: {}, srs: {}, letters: {}, settings: { rate: 0.8, voice: '', engine: 'fistik', unlockAll: true, sylColor: true }, adult: {}, log: [] };
     for (const k in def) if (!(k in this.d)) this.d[k] = def[k];
     for (const k in def.settings) if (!(k in this.d.settings)) this.d.settings[k] = def.settings[k];
+    /* 2026-12: tüm harfler baştan açık (bir kez uygulanır; veli ayarından yine kapatılabilir) */
+    if (!this.d.settings.unlock2) { this.d.settings.unlockAll = true; this.d.settings.unlock2 = 1; }
+    /* tarayıcıdan ilerlemenin silinmemesini iste */
+    try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { }
     return this.d;
   },
   save() { try { localStorage.setItem(this.key, JSON.stringify(this.d)); } catch (e) { } },
